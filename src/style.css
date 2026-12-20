@@ -103,7 +103,8 @@ nav button,
   color: var(--muted);
   border-block: 3px solid transparent;
 }
-[aria-pressed="true"] {
+.tabs button[aria-pressed="true"] {
+  font-weight: 700;
   color: var(--blue);
   border-bottom-color: var(--blue);
 }
