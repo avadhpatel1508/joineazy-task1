@@ -17,6 +17,10 @@ Open the local URL Vite prints. No API keys or backend are needed.
 - `npm run build` runs type checking and writes a production site to `dist/`.
 - `npx vite preview` serves that build. Each origin has its own browser storage.
 
+## Deploy to Netlify
+
+Import this repository in Netlify. Use `npm run build` as the build command and `dist` as the publish directory. For a manual deployment, build locally and drop the generated `dist` folder into [Netlify Drop](https://app.netlify.com/drop). Open the published URL in a private window to test the seeded accounts with fresh data.
+
 ## Local accounts
 
 | Name | Role | Email | Password |
@@ -50,6 +54,8 @@ Sign up on localhost or HTTPS using a unique name, email and test password of at
 | `src/Dialogs.tsx` | Native modal, avatar, assignment editor and student roster |
 | `src/Campus.tsx` | Original inline SVG illustration |
 | `src/style.css` | Tailwind entry point, responsive rules and theme variables |
+| `src/layout.css` | Sign-in layout, sidebar and mobile navigation |
+| `tests/accounts.mjs` | Demo credentials, registration and roster tests |
 | `tests/model.mjs` | Ownership, enrollment, duplicate confirmation and URL tests |
 
 ## Design decisions
