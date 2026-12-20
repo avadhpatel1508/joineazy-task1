@@ -155,8 +155,11 @@ export function Dashboard({
             <h1 className="ts-title">Welcome back, {user.split(" ")[0]}!</h1>
             {admin ? (
               <p className="mt-3">
-                {mine.length} assignments ·{" "}
-                {mine.reduce((n, t) => n + t.submitted.length, 0)} submissions
+                {mine.length} {mine.length === 1 ? "assignment" : "assignments"}
+                <span className="hidden md:inline"> · </span>
+                <span className="block md:inline">
+                  {mine.reduce((n, t) => n + t.submitted.length, 0)} submissions
+                </span>
               </p>
             ) : (
               <Meter count={mine.filter(done).length} total={mine.length} />

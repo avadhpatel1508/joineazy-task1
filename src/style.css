@@ -537,7 +537,8 @@ footer {
     display: block;
   }
   .hero p {
-    max-width: 40%;
+    font-size: 14px;
+    line-height: 1.9;
   }
   h2 {
     font-size: 21px;
@@ -690,6 +691,11 @@ footer {
   }
   .meta {
     flex-wrap: wrap;
+  }
+}
+@media (max-width: 360px) {
+  .search input::placeholder {
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
