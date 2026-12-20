@@ -1,3 +1,4 @@
+import type { Account } from "./accounts";
 export const students = [
   "Maya Patel",
   "Ethan Park",
@@ -17,7 +18,18 @@ export type Task = {
   assigned: string[];
   submitted: string[];
 };
-export type State = { user: string; tasks: Task[]; dark: boolean };
+export function roster(accounts: Account[], role: "Student" | "Professor") {
+  return [
+    ...(role === "Student" ? students : professors),
+    ...accounts.filter((a) => a.role === role).map((a) => a.name),
+  ];
+}
+export type State = {
+  accounts: Account[];
+  user: string;
+  tasks: Task[];
+  dark: boolean;
+};
 export function day(offset = 0) {
   const d = new Date();
   d.setDate(d.getDate() + offset);
@@ -80,6 +92,7 @@ export function seed(): State {
     ],
   ];
   return {
+    accounts: [],
     user: students[0],
     dark: false,
     tasks: rows.map(([title, description, offset, owner, ids], i) => ({
@@ -94,9 +107,11 @@ export function seed(): State {
     })),
   };
 }
-export function visible(tasks: Task[], user: string) {
+export function visible(tasks: Task[], user: string, accounts: Account[] = []) {
   return tasks.filter((t) =>
-    professors.includes(user) ? t.owner === user : t.assigned.includes(user),
+    roster(accounts, "Professor").includes(user)
+      ? t.owner === user
+      : t.assigned.includes(user),
   );
 }
 export function drive(url: string) {
@@ -110,17 +125,17 @@ export function drive(url: string) {
     return false;
   }
 }
-export function valid(t: Task) {
+export function valid(t: Task, accounts: Account[] = []) {
   return (
     typeof t.id === "string" &&
-    professors.includes(t.owner) &&
+    roster(accounts, "Professor").includes(t.owner) &&
     [t.title, t.description].every((s) => typeof s === "string" && s.trim()) &&
     /^\d{4}-\d\d-\d\d$/.test(t.due) &&
     Number.isFinite(Date.parse(t.due)) &&
     drive(t.url) &&
     Array.isArray(t.assigned) &&
     t.assigned.length > 0 &&
-    t.assigned.every((x) => students.includes(x)) &&
+    t.assigned.every((x) => roster(accounts, "Student").includes(x)) &&
     Array.isArray(t.submitted) &&
     t.submitted.every((x) => t.assigned.includes(x))
   );
@@ -138,7 +153,7 @@ export function update(
     task = { ...old, submitted: [...old.submitted, user] };
   } else {
     if (
-      !professors.includes(user) ||
+      !roster(state.accounts, "Professor").includes(user) ||
       task.owner !== user ||
       (old && old.owner !== user)
     )
@@ -148,7 +163,7 @@ export function update(
       submitted: old?.submitted.filter((s) => task.assigned.includes(s)) ?? [],
     };
   }
-  if (!valid(task)) throw Error("Check assignment fields");
+  if (!valid(task, state.accounts)) throw Error("Check assignment fields");
   return {
     ...state,
     tasks:
