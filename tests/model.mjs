@@ -6,8 +6,18 @@ import {
   professors,
   visible,
   drive,
+  valid,
   update,
 } from "../src/model.ts";
+test("reject impossible deadlines and duplicate students in progress counts", () => {
+  const [task] = seed().tasks;
+  assert.equal(valid({ ...task, due: "2028-02-29" }), true);
+  assert.equal(valid({ ...task, due: "2026-02-29" }), false);
+  for (const field of ["assigned", "submitted"]) {
+    const names = task[field];
+    assert.equal(valid({ ...task, [field]: [...names, names[0]] }), false);
+  }
+});
 test("scope follows ownership and student selection", () => {
   const { tasks } = seed();
   assert.equal(visible(tasks, students[0]).length, 6);

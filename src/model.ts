@@ -130,13 +130,17 @@ export function valid(t: Task, accounts: Account[] = []) {
     typeof t.id === "string" &&
     roster(accounts, "Professor").includes(t.owner) &&
     [t.title, t.description].every((s) => typeof s === "string" && s.trim()) &&
+    typeof t.due === "string" &&
     /^\d{4}-\d\d-\d\d$/.test(t.due) &&
     Number.isFinite(Date.parse(t.due)) &&
+    new Date(t.due).toISOString().slice(0, 10) === t.due &&
     drive(t.url) &&
     Array.isArray(t.assigned) &&
     t.assigned.length > 0 &&
+    new Set(t.assigned).size === t.assigned.length &&
     t.assigned.every((x) => roster(accounts, "Student").includes(x)) &&
     Array.isArray(t.submitted) &&
+    new Set(t.submitted).size === t.submitted.length &&
     t.submitted.every((x) => t.assigned.includes(x))
   );
 }
