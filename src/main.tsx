@@ -1,3 +1,4 @@
+import { Auth } from "./Auth";
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { seed, users, valid, type State } from "./model";
@@ -10,7 +11,8 @@ function App() {
   const [error, warn] = useState("");
   function persist(next: State) {
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      localStorage.setItem(key, JSON.stringify({ ...next, user: "" }));
+      sessionStorage.setItem(key, next.user);
       set(next);
       warn("");
       return true;
@@ -24,14 +26,21 @@ function App() {
       try {
         const data = localStorage.getItem(key);
         if (!data) {
-          persist(seed());
+          persist({ ...seed(), user: "" });
           return;
         }
         const saved: State = JSON.parse(data);
+        saved.accounts ??= [];
+        saved.user = sessionStorage.getItem(key) || "";
         if (
-          !users.includes(saved.user) ||
+          !users.includes(saved.user) &&
+          !saved.accounts.some((a) => a.name === saved.user)
+        )
+          saved.user = "";
+        if (
+          !Array.isArray(saved.accounts) ||
           !Array.isArray(saved.tasks) ||
-          !saved.tasks.every(valid)
+          !saved.tasks.every((t) => valid(t, saved.accounts))
         )
           throw Error();
         set(saved);
@@ -39,7 +48,7 @@ function App() {
       } catch {
         set(undefined);
         warn(
-          "Saved assignments could not be read. Resetting replaces local data with sample assignments.",
+          "Saved assignments could not be read. Resetting removes local accounts and replaces your assignments with samples.",
         );
       }
     }
@@ -56,7 +65,10 @@ function App() {
         {error ? (
           <>
             <p role="alert">{error}</p>
-            <button className="primary mt-4" onClick={() => persist(seed())}>
+            <button
+              className="primary mt-4"
+              onClick={() => persist({ ...seed(), user: "" })}
+            >
               Reset sample data
             </button>
           </>
@@ -64,6 +76,12 @@ function App() {
           "Loading assignments…"
         )}
       </main>
+    );
+  if (!state.user)
+    return (
+      <div data-theme="light">
+        <Auth state={state} persist={persist} error={error} />
+      </div>
     );
   return (
     <div data-theme={state.dark ? "dark" : "light"}>
@@ -77,3 +95,5 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
+
+import "./layout.css";

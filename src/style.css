@@ -2,32 +2,32 @@
 @source "./";
 :root {
   font:
-    15px "Public Sans",
+    15px "Instrument Sans",
     system-ui,
     sans-serif;
   line-height: 1.5;
 }
 [data-theme] {
   --paper: white;
-  --ink: #17243d;
-  --muted: #586981;
-  --line: #dfe5ef;
-  --blue: #235ddd;
-  --soft: #ebf2ff;
-  --bg: #f7f9fd;
+  --ink: #152f29;
+  --muted: #566961;
+  --line: #dfe5df;
+  --blue: #16604c;
+  --soft: #e4f2ea;
+  --bg: #f6f7f3;
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #172338;
-  --ink: #eef4ff;
-  --muted: #b9c6da;
-  --line: #34425b;
-  --blue: #97bcff;
-  --soft: #243e64;
-  --bg: #101a2b;
+  --paper: #162e29;
+  --ink: #eef9f2;
+  --muted: #bed0c4;
+  --line: #344f46;
+  --blue: #a5ebca;
+  --soft: #25473d;
+  --bg: #101f1b;
 }
 .wrap {
   width: min(1110px, 92%);
@@ -73,7 +73,7 @@ a:hover {
   color: var(--blue);
 }
 :focus-visible {
-  outline: 3px solid #679af9;
+  outline: 3px solid #4baf87;
   outline-offset: 3px;
 }
 button svg,
@@ -190,12 +190,12 @@ progress::-webkit-progress-bar {
   background: transparent;
 }
 progress::-webkit-progress-value {
-  background: #2866ef;
+  background: #165847;
   border-radius: 10px;
   transition: width 0.35s;
 }
 progress::-moz-progress-bar {
-  background: #2866ef;
+  background: #165847;
 }
 h2 {
   font-size: 24px;
@@ -286,7 +286,7 @@ article,
   display: flex;
   align-items: center;
   gap: 19px;
-  box-shadow: 0 2px 4px #17243d04;
+  box-shadow: 0 2px 4px #152f2904;
 }
 .subject {
   width: 52px;
@@ -453,7 +453,7 @@ footer {
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background: #17243d;
+  background: #152f29;
   color: white;
   border-radius: 10px;
   padding: 12px 20px;

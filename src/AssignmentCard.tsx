@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import type { Task } from "./model";
 export type Panel =
-  | "Switch account"
+  | "My account"
   | "New assignment"
   | "Edit assignment"
   | "Delete assignment?"

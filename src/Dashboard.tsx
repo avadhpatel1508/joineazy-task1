@@ -11,16 +11,9 @@ import {
   Plus,
   FolderOpen,
 } from "lucide-react";
-import {
-  visible,
-  day,
-  professors,
-  update,
-  type State,
-  type Task,
-} from "./model";
-import { Modal, Accounts, Editor, Roster, Avatar } from "./Dialogs";
-import { Landscape } from "./Landscape";
+import { visible, day, roster, update, type State, type Task } from "./model";
+import { Modal, Editor, Roster, Avatar } from "./Dialogs";
+import { Campus } from "./Campus";
 import { AssignmentCard, Meter, date, type Panel } from "./AssignmentCard";
 export function Dashboard({
   state,
@@ -32,7 +25,7 @@ export function Dashboard({
   error: string;
 }) {
   const { user, tasks, dark } = state;
-  const admin = professors.includes(user);
+  const admin = roster(state.accounts, "Professor").includes(user);
   const [view, show] = useState(0);
   const [filters, setFilters] = useState(
     [0, 1].map(() => ({ q: "", tab: "All", sort: "Due date" })),
@@ -54,7 +47,7 @@ export function Dashboard({
       return () => clearTimeout(id);
     }
   }, [notice]);
-  const mine = visible(tasks, user);
+  const mine = visible(tasks, user, state.accounts);
   const done = (t: Task) =>
     admin
       ? t.submitted.length === t.assigned.length
@@ -114,7 +107,7 @@ export function Dashboard({
   return (
     <>
       <header>
-        <div className="wrap flex items-center">
+        <div className="rail">
           <div className="brand">
             <GraduationCap size={34} strokeWidth={2.4} />
             Joineazy
@@ -129,15 +122,16 @@ export function Dashboard({
           </nav>
           <button
             aria-label={dark ? "Light mode" : "Dark mode"}
-            className="theme ml-auto"
+            className="theme"
             onClick={() => persist({ ...state, dark: !dark })}
           >
             {dark ? <Sun /> : <Moon />}
+            <span>{dark ? "Light mode" : "Dark mode"}</span>
           </button>
           <button
             className="profile"
-            aria-label={"Switch account, " + user}
-            onClick={() => launch("Switch account")}
+            aria-label={"My account, " + user}
+            onClick={() => launch("My account")}
           >
             <Avatar name={user} />
             <span className="text-left">
@@ -150,9 +144,11 @@ export function Dashboard({
       </header>
       <main className="wrap pb-14">
         <section className="hero">
-          <Landscape />
+          <Campus />
           <div className="relative">
-            <h1 className="ts-title">Welcome back, {user.split(" ")[0]}!</h1>
+            <h1 className="ts-title">
+              {admin ? "Class overview" : "Submission progress"}
+            </h1>
             {admin ? (
               <p className="mt-3">
                 {mine.length} {mine.length === 1 ? "assignment" : "assignments"}
@@ -263,15 +259,20 @@ export function Dashboard({
       {panel && (
         <Modal title={panel} close={close}>
           {error && <p role="alert">{error}</p>}
-          {panel === "Switch account" ? (
-            <Accounts
-              user={user}
-              choose={(s) => {
-                if (persist({ ...state, user: s })) close();
-              }}
-            />
+          {panel === "My account" ? (
+            <div className="grid gap-4">
+              <h3>{user}</h3>
+              <p>{admin ? "Professor" : "Student"}</p>
+              <button
+                className="primary"
+                onClick={() => persist({ ...state, user: "" })}
+              >
+                Log out
+              </button>
+            </div>
           ) : panel === "New assignment" || panel === "Edit assignment" ? (
             <Editor
+              students={roster(state.accounts, "Student")}
               owner={user}
               task={selected}
               close={close}

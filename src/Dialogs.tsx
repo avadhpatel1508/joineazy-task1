@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { X, Check } from "lucide-react";
-import { students, professors, drive, day, type Task } from "./model";
+import { X } from "lucide-react";
+import { drive, day, type Task } from "./model";
 
 export function Modal({
   title,
@@ -29,37 +29,24 @@ export function Modal({
     </dialog>
   );
 }
-export function Accounts({
-  user,
-  choose,
-}: {
-  user: string;
-  choose: (s: string) => void;
-}) {
-  return [students, professors].map((group, i) => (
-    <section key={i}>
-      <h3 className="muted mt-4 mb-1">
-        {i ? "Professors (Admin)" : "Students"}
-      </h3>
-      {group.map((s) => (
-        <button key={s} className="account" onClick={() => choose(s)}>
-          <Avatar name={s} />
-          {s}
-          {s === user && <Check className="ml-auto" />}
-        </button>
-      ))}
-    </section>
-  ));
-}
 export function Avatar({ name }: { name: string }) {
-  return <span className="avatar">{name.split(" ").map((s) => s[0])}</span>;
+  return (
+    <span className="avatar">
+      {name
+        .split(" ")
+        .slice(0, 2)
+        .map((s) => s[0])}
+    </span>
+  );
 }
 export function Editor({
+  students,
   owner,
   task,
   save,
   close,
 }: {
+  students: string[];
   owner: string;
   task?: Task;
   save: (t: Task) => void;
